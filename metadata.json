@@ -1,0 +1,6 @@
+{
+  "name": "Taleem Hub",
+  "description": "Taleem Hub - Private education and classroom management platform for teachers, students, and parents with channel codes, homework, attendance, marks, and resources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

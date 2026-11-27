@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default fallback rule
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Channels collection
+    match /channels/{channelId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Class batches and groups
+    match /classGroups/{groupId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Tasks and homework
+    match /tasks/{taskId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Homework submissions
+    match /submissions/{submissionId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Attendance register
+    match /attendance/{attendanceId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Assessment marks
+    match /marks/{markId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Resources and books
+    match /resources/{resourceId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Notice board announcements
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Channel join requests
+    match /joinRequests/{requestId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Test connectivity document
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

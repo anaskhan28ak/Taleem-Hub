@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "Channel": {
+      "title": "Channel",
+      "description": "Educational institution or teacher private channel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "description": { "type": "string" },
+        "logo": { "type": "string" },
+        "ownerTeacherId": { "type": "string" },
+        "ownerTeacherName": { "type": "string" },
+        "studentCode": { "type": "string" },
+        "parentCode": { "type": "string" },
+        "isCodesActive": { "type": "boolean" },
+        "joinMode": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "ownerTeacherId", "studentCode", "parentCode"]
+    },
+    "ClassGroup": {
+      "title": "ClassGroup",
+      "description": "Classroom batch or group within a channel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "teacherIds": { "type": "array" },
+        "studentIds": { "type": "array" },
+        "color": { "type": "string" }
+      },
+      "required": ["id", "channelId", "name", "subject"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Homework, assignment, or worksheet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "classGroupId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "instructions": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "maxMarks": { "type": "number" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "channelId", "classGroupId", "title"]
+    },
+    "TaskSubmission": {
+      "title": "TaskSubmission",
+      "description": "Student homework submission with teacher grading and feedback",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "taskId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "submissionText": { "type": "string" },
+        "submittedAt": { "type": "string" },
+        "status": { "type": "string" },
+        "marksAwarded": { "type": "number" },
+        "teacherFeedback": { "type": "string" }
+      },
+      "required": ["id", "taskId", "studentId", "status"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Daily attendance session for a class group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "classGroupId": { "type": "string" },
+        "date": { "type": "string" },
+        "records": { "type": "array" }
+      },
+      "required": ["id", "channelId", "classGroupId", "date"]
+    },
+    "MarkRecord": {
+      "title": "MarkRecord",
+      "description": "Exam and assessment results",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "classGroupId": { "type": "string" },
+        "assessmentName": { "type": "string" },
+        "subject": { "type": "string" },
+        "date": { "type": "string" },
+        "maxMarks": { "type": "number" },
+        "studentScores": { "type": "array" }
+      },
+      "required": ["id", "channelId", "classGroupId", "assessmentName"]
+    },
+    "LearningResource": {
+      "title": "LearningResource",
+      "description": "Notes, syllabus books, and reference guides",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "subject": { "type": "string" },
+        "access": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "access"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Notices and updates posted by instructors",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "isPinned": { "type": "boolean" }
+      },
+      "required": ["id", "title", "content", "createdAt"]
+    },
+    "JoinRequest": {
+      "title": "JoinRequest",
+      "description": "Student or parent approval requests to join a channel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "channelId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "role": { "type": "string" },
+        "enteredCode": { "type": "string" },
+        "status": { "type": "string" },
+        "requestedAt": { "type": "string" }
+      },
+      "required": ["id", "channelId", "userId", "status"]
+    }
+  },
+  "firestore": {
+    "/channels/{channelId}": {
+      "schema": "Channel",
+      "description": "Channel documents containing institution details and codes"
+    },
+    "/classGroups/{groupId}": {
+      "schema": "ClassGroup",
+      "description": "Batches and subject classrooms in each channel"
+    },
+    "/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Homework and assignment items"
+    },
+    "/submissions/{submissionId}": {
+      "schema": "TaskSubmission",
+      "description": "Student homework submissions and grading remarks"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "AttendanceSession",
+      "description": "Attendance registers by date and group"
+    },
+    "/marks/{markId}": {
+      "schema": "MarkRecord",
+      "description": "Assessment gradebook entries and scores"
+    },
+    "/resources/{resourceId}": {
+      "schema": "LearningResource",
+      "description": "Notes, worksheets, and books"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Channel board notices"
+    },
+    "/joinRequests/{requestId}": {
+      "schema": "JoinRequest",
+      "description": "Pending and processed join code requests"
+    }
+  }
+}
